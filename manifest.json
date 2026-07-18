@@ -1,0 +1,14 @@
+{
+  "name": "UHCCONSTRUCCIONES",
+  "short_name": "UHC",
+  "description": "Calculadoras y presupuestos de construccion gratuitos",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ECF0F1",
+  "theme_color": "#E67E22",
+  "orientation": "portrait",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
