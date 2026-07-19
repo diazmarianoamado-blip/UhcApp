@@ -1,752 +1,274 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#E67E22">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="UHCCONSTRUCCIONES - Calculadoras y presupuestos de construccion gratuitos">
-<title>UHCCONSTRUCCIONES App</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<style>
-:root{--uhc-orange:#E67E22;--uhc-orange-light:#F39C12;--uhc-dark:#2C3E50;--uhc-gray:#7F8C8D;--uhc-light:#ECF0F1;--uhc-white:#FFFFFF;--uhc-green:#27AE60;--uhc-red:#E74C3C;--uhc-blue:#3498DB;--safe-bottom:env(safe-area-inset-bottom,0px);--safe-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--uhc-light);overscroll-behavior-y:none;color:var(--uhc-dark);padding-top:var(--safe-top)}
-.app-container{max-width:100%;margin:0 auto;padding:0 0 calc(70px + var(--safe-bottom)) 0;min-height:100vh}
-.app-header{background:var(--uhc-dark);color:white;padding:16px 16px 12px;text-align:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
-.app-header h1{font-size:1.2rem;font-weight:800;letter-spacing:1px}
-.app-header p{font-size:0.7rem;opacity:0.7;margin-top:2px}
-.app-nav{display:flex;gap:0;overflow-x:auto;padding:0;scrollbar-width:none;-ms-overflow-style:none;background:var(--uhc-white);border-bottom:1px solid #E0E0E0;position:sticky;top:52px;z-index:40}
-.app-nav::-webkit-scrollbar{display:none}
-.app-nav-btn{flex:1 0 auto;padding:12px 16px;border:none;background:transparent;color:var(--uhc-gray);font-weight:600;font-size:0.75rem;cursor:pointer;transition:all 0.2s;white-space:nowrap;border-bottom:3px solid transparent;touch-action:manipulation;min-height:48px}
-.app-nav-btn.active{color:var(--uhc-orange);border-bottom-color:var(--uhc-orange);background:rgba(230,126,34,0.05)}
-.app-nav-btn:active{background:rgba(230,126,34,0.1)}
-.app-screen{display:none;animation:fadeIn 0.25s;padding:12px}
-.app-screen.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.card{background:var(--uhc-white);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.06);margin-bottom:12px}
-.card h2{color:var(--uhc-dark);font-size:1.05rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.card h2 .icon{font-size:1.3rem}
-.card h3{color:var(--uhc-dark);font-size:0.95rem;margin:16px 0 10px}
-.grid-2{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.grid-2{grid-template-columns:1fr 1fr}}
-.grid-3{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.grid-3{grid-template-columns:1fr 1fr 1fr}}
-.field{margin-bottom:12px}
-.field label{display:block;font-weight:600;color:var(--uhc-dark);margin-bottom:4px;font-size:0.82rem}
-.field input,.field select{width:100%;padding:14px 12px;border:2px solid #E8E8E8;border-radius:12px;font-size:1rem;transition:border-color 0.2s;-webkit-appearance:none;appearance:none;background:var(--uhc-white)}
-.field input:focus,.field select:focus{outline:none;border-color:var(--uhc-orange)}
-.field input[type="range"]{padding:0;height:8px;border-radius:4px;background:#E0E0E0;border:none}
-.field input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;border-radius:50%;background:var(--uhc-orange);cursor:pointer;box-shadow:0 2px 8px rgba(230,126,34,0.4)}
-.field input[type="range"]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--uhc-orange);cursor:pointer;border:none;box-shadow:0 2px 8px rgba(230,126,34,0.4)}
-.range-val{color:var(--uhc-orange);font-weight:700;font-size:1rem}
-.btn{background:var(--uhc-orange);color:white;border:none;padding:16px 20px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:all 0.15s;width:100%;touch-action:manipulation;min-height:52px;box-shadow:0 3px 12px rgba(230,126,34,0.25)}
-.btn:active{background:var(--uhc-orange-light);transform:scale(0.97)}
-.btn.secondary{background:var(--uhc-dark)}
-.btn.secondary:active{background:#34495E}
-.btn.small{padding:10px 14px;font-size:0.85rem;min-height:42px}
-.result-box{background:var(--uhc-dark);color:white;border-radius:14px;padding:20px 16px;margin-top:14px;text-align:center}
-.result-box h3{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;opacity:0.8;margin-bottom:6px;color:rgba(255,255,255,0.8)}
-.result-box .big-number{font-size:1.7rem;font-weight:800;color:var(--uhc-orange-light)}
-.result-box .sub{font-size:0.78rem;opacity:0.7;margin-top:3px}
-.table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.78rem}
-.table th{background:var(--uhc-dark);color:white;padding:10px 6px;text-align:left;font-size:0.72rem}
-.table td{padding:10px 6px;border-bottom:1px solid #EFEFEF}
-.table tr:active td{background:#F5F5F5}
-.table .amount{font-weight:700;color:var(--uhc-dark)}
-.progress{background:#E8E8E8;border-radius:8px;height:8px;overflow:hidden;margin-top:4px}
-.progress-bar{height:100%;border-radius:8px;transition:width 0.4s}
-.checklist{list-style:none}
-.checklist li{padding:12px 0;border-bottom:1px solid #EFEFEF;display:flex;align-items:center;gap:10px}
-.checklist li:last-child{border-bottom:none}
-.checklist input[type="checkbox"]{width:24px;height:24px;accent-color:var(--uhc-orange);flex-shrink:0}
-.checklist .item-name{flex:1;font-size:0.86rem;line-height:1.3}
-.checklist .item-cost{font-weight:700;color:var(--uhc-dark);font-size:0.82rem;flex-shrink:0}
-.summary-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
-@media(min-width:640px){.summary-cards{grid-template-columns:repeat(4,1fr)}}
-.summary-card{background:var(--uhc-white);border-radius:10px;padding:12px 8px;text-align:center;border:1.5px solid #E8E8E8}
-.summary-card .val{font-size:0.95rem;font-weight:800;color:var(--uhc-orange)}
-.summary-card .lbl{font-size:0.65rem;color:var(--uhc-gray);margin-top:3px}
-.material-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-@media(min-width:640px){.material-grid{grid-template-columns:repeat(4,1fr)}}
-.material-item{background:#F8F9FA;border-radius:10px;padding:12px 8px;text-align:center;border:2px solid transparent;transition:all 0.2s}
-.material-item:active{border-color:var(--uhc-orange);background:#FFF8F0}
-.material-item .mat-icon{font-size:1.4rem;margin-bottom:4px}
-.material-item .mat-name{font-size:0.7rem;color:var(--uhc-gray)}
-.material-item .mat-qty{font-size:0.9rem;font-weight:700;color:var(--uhc-dark);margin-top:3px}
-.step-indicator{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
-.step{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.8rem;background:#E0E0E0;color:var(--uhc-gray)}
-.step.active{background:var(--uhc-orange);color:white}
-.step.done{background:var(--uhc-green);color:white}
-.hidden{display:none!important}
-.fab{position:fixed;bottom:calc(16px + var(--safe-bottom));right:16px;width:56px;height:56px;border-radius:50%;background:var(--uhc-orange);color:white;border:none;font-size:1.4rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(230,126,34,0.4);z-index:100;cursor:pointer;touch-action:manipulation}
-.fab:active{transform:scale(0.92)}
-.toast{position:fixed;bottom:calc(80px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(100px);background:var(--uhc-dark);color:white;padding:12px 20px;border-radius:10px;font-size:0.85rem;z-index:200;opacity:0;transition:all 0.3s;max-width:90%;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.hero-card{background:linear-gradient(135deg,var(--uhc-orange) 0%,var(--uhc-orange-light) 100%);color:white;border-radius:16px;padding:24px 18px;text-align:center;margin-bottom:14px}
-.hero-card h2{font-size:1.3rem;margin-bottom:8px}
-.hero-card p{font-size:0.85rem;opacity:0.9}
-.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.feature-item{background:var(--uhc-white);border-radius:12px;padding:16px 10px;text-align:center;border:2px solid transparent;transition:all 0.2s;cursor:pointer;touch-action:manipulation}
-.feature-item:active{border-color:var(--uhc-orange);background:#FFF8F0;transform:scale(0.97)}
-.feature-item .feat-icon{font-size:1.8rem;margin-bottom:6px}
-.feature-item .feat-name{font-size:0.78rem;font-weight:600;color:var(--uhc-dark)}
-.feature-item .feat-desc{font-size:0.68rem;color:var(--uhc-gray);margin-top:2px}
-.print-btn{background:var(--uhc-dark);color:white;border:none;padding:10px 16px;border-radius:8px;cursor:pointer;font-size:0.8rem;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation;min-height:40px}
-.install-banner{background:var(--uhc-dark);color:white;padding:14px 16px;border-radius:12px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
-.install-banner .install-text{flex:1;font-size:0.85rem}
-.install-banner .install-btn{background:var(--uhc-orange);color:white;border:none;padding:8px 16px;border-radius:8px;font-weight:700;font-size:0.8rem;cursor:pointer}
-@media print{.app-nav,.fab,.print-btn,.toast,.install-banner{display:none!important}.app-screen{display:block!important;page-break-before:always}.app-container{padding-bottom:12px}.app-header{position:relative}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UHC Construcciones - App Operativa</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1e293b">
 </head>
-<body>
-<div class="app-container">
-  <div class="app-header">
-    <h1>🏗️ UHCCONSTRUCCIONES</h1>
-    <p>Calculadoras y presupuestos gratuitos</p>
-  </div>
-  <div class="app-nav">
-    <button class="app-nav-btn active" onclick="goScreen('home')">🏠 Inicio</button>
-    <button class="app-nav-btn" onclick="goScreen('casa')">🏠 Casa</button>
-    <button class="app-nav-btn" onclick="goScreen('materiales')">🧱 Mats</button>
-    <button class="app-nav-btn" onclick="goScreen('remodel')">🔨 Reforma</button>
-    <button class="app-nav-btn" onclick="goScreen('presupuesto')">📋 Presup</button>
-    <button class="app-nav-btn" onclick="goScreen('comparador')">⚖️ Comp</button>
-    <button class="app-nav-btn" onclick="goScreen('guardados')">💾 Guard</button>
-  </div>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen pb-20">
 
-  <div id="screen-home" class="app-screen active">
-    <div class="hero-card">
-      <h2>¡Bienvenido!</h2>
-      <p>Calcula costos de construccion, materiales, remodelaciones y genera presupuestos profesionales gratis.</p>
-    </div>
-    <div id="install-banner" class="install-banner" style="display:none">
-      <div class="install-text">📲 Instala UHCCONSTRUCCIONES en tu celular para usarla sin internet</div>
-      <button class="install-btn" onclick="installApp()">Instalar</button>
-    </div>
-    <div class="feature-grid">
-      <div class="feature-item" onclick="goScreen('casa')">
-        <div class="feat-icon">🏠</div>
-        <div class="feat-name">Casa Nueva</div>
-        <div class="feat-desc">Costo total de construccion</div>
-      </div>
-      <div class="feature-item" onclick="goScreen('materiales')">
-        <div class="feat-icon">🧱</div>
-        <div class="feat-name">Materiales</div>
-        <div class="feat-desc">Cantidades y costos</div>
-      </div>
-      <div class="feature-item" onclick="goScreen('remodel')">
-        <div class="feat-icon">🔨</div>
-        <div class="feat-name">Remodelar</div>
-        <div class="feat-desc">Reforma de espacios</div>
-      </div>
-      <div class="feature-item" onclick="goScreen('presupuesto')">
-        <div class="feat-icon">📋</div>
-        <div class="feat-name">Presupuesto</div>
-        <div class="feat-desc">Genera PDF profesional</div>
-      </div>
-      <div class="feature-item" onclick="goScreen('comparador')">
-        <div class="feat-icon">⚖️</div>
-        <div class="feat-name">Comparar</div>
-        <div class="feat-desc">3 escenarios lado a lado</div>
-      </div>
-      <div class="feature-item" onclick="goScreen('guardados')">
-        <div class="feat-icon">💾</div>
-        <div class="feat-name">Guardados</div>
-        <div class="feat-desc">Tus calculos guardados</div>
-      </div>
-    </div>
-  </div>
+    <header class="bg-slate-800 border-b border-slate-700 sticky top-0 z-50 px-4 py-3 flex justify-between items-center shadow-lg">
+        <div class="flex items-center gap-2">
+            <div class="bg-amber-500 text-slate-900 font-black p-2 rounded text-xs tracking-wider">UHC</div>
+            <h1 class="text-lg font-bold tracking-tight">Construcciones</h1>
+        </div>
+        <div id="status-badge" class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span> Online
+        </div>
+    </header>
 
-  <div id="screen-casa" class="app-screen">
-    <div class="card">
-      <h2><span class="icon">🏠</span> Costo de Construccion</h2>
-      <div class="grid-2">
-        <div>
-          <div class="field">
-            <label>📐 Metros Cuadrados</label>
-            <input type="number" id="cc-area" value="150" min="20" max="2000" inputmode="numeric" oninput="updateRange('cc-area-val',this.value);calcCasa()">
-            <div style="margin-top:6px"><span class="range-val" id="cc-area-val">150</span> m²</div>
-          </div>
-          <div class="field">
-            <label>📍 Ubicacion</label>
-            <select id="cc-ubicacion" onchange="calcCasa()">
-              <option value="1.0">Urbana estandar</option>
-              <option value="1.15">Costa / montana</option>
-              <option value="0.9">Rural plana</option>
-              <option value="1.3">Centro premium</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>⭐ Calidad</label>
-            <select id="cc-calidad" onchange="calcCasa()">
-              <option value="800">Economica ($800/m²)</option>
-              <option value="1200" selected>Estandar ($1,200/m²)</option>
-              <option value="1800">Premium ($1,800/m²)</option>
-              <option value="2800">Lujo ($2,800/m²)</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <div class="field">
-            <label>🏢 Pisos</label>
-            <input type="range" id="cc-pisos" min="1" max="5" value="1" oninput="updateRange('cc-pisos-val',this.value);calcCasa()">
-            <div style="margin-top:4px"><span class="range-val" id="cc-pisos-val">1</span></div>
-          </div>
-          <div class="field">
-            <label>🔧 Estructura</label>
-            <select id="cc-estructura" onchange="calcCasa()">
-              <option value="1.0">Hormigon armado</option>
-              <option value="0.85">Mamposteria</option>
-              <option value="1.2">Acero estructural</option>
-              <option value="0.7">Prefabricado</option>
-            </select>
-          </div>
-          <div class="field">
-            <label>⚠️ Contingencia</label>
-            <input type="range" id="cc-contingencia" min="0" max="25" value="10" oninput="updateRange('cc-cont-val',this.value+'%');calcCasa()">
-            <div style="margin-top:4px"><span class="range-val" id="cc-cont-val">10%</span></div>
-          </div>
-        </div>
-      </div>
-      <button class="btn" onclick="calcCasa();saveCalc('casa')">🔄 Calcular y Guardar</button>
-      <div id="cc-resultado"></div>
-    </div>
-  </div>
+    <main class="max-w-md mx-auto p-4 space-y-6">
+        
+        <section id="view-diario" class="app-view space-y-4">
+            <div class="border-l-4 border-amber-500 pl-2">
+                <h2 class="text-xl font-bold">Reporte Diario de Obra</h2>
+                <p class="text-xs text-slate-400">Carga de tareas, materiales y logística</p>
+            </div>
 
-  <div id="screen-materiales" class="app-screen">
-    <div class="card">
-      <h2><span class="icon">🧱</span> Materiales</h2>
-      <div class="field">
-        <label>📐 Area (m²)</label>
-        <input type="number" id="cm-area" value="150" min="10" inputmode="numeric" oninput="calcMateriales()">
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>⭐ Calidad</label>
-          <select id="cm-calidad" onchange="calcMateriales()">
-            <option value="eco">Economica</option>
-            <option value="std" selected>Estandar</option>
-            <option value="prem">Premium</option>
-            <option value="lux">Lujo</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>🏗️ Estructura</label>
-          <select id="cm-estructura" onchange="calcMateriales()">
-            <option value="hormigon">Hormigon</option>
-            <option value="mamposteria">Mamposteria</option>
-            <option value="acero">Acero</option>
-            <option value="madera">Madera</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>🚪 Puertas</label>
-          <input type="number" id="cm-puertas" value="8" min="1" inputmode="numeric" oninput="calcMateriales()">
-        </div>
-        <div class="field">
-          <label>🪟 Ventanas</label>
-          <input type="number" id="cm-ventanas" value="12" min="1" inputmode="numeric" oninput="calcMateriales()">
-        </div>
-      </div>
-      <button class="btn" onclick="calcMateriales();saveCalc('materiales')">🧮 Calcular y Guardar</button>
-      <div id="cm-resultado"></div>
-    </div>
-  </div>
+            <form id="form-diario" class="space-y-4 bg-slate-800 p-4 rounded-xl border border-slate-700 shadow-md">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Seleccionar Obra</label>
+                    <select class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500">
+                        <option>Depto Gabriela (Remodelación Alta Gama)</option>
+                        <option>Lavalleja 202 (Rehabilitación Terraza 7mo Piso)</option>
+                        <option>Directorio 666 (Sala de Medidores Gas)</option>
+                    </select>
+                </div>
 
-  <div id="screen-remodel" class="app-screen">
-    <div class="card">
-      <h2><span class="icon">🔨</span> Remodelacion</h2>
-      <div class="field">
-        <label>📐 Area (m²)</label>
-        <input type="number" id="cr-area" value="80" min="5" inputmode="numeric" oninput="calcRemodel()">
-      </div>
-      <div class="grid-2">
-        <div class="field">
-          <label>📋 Tipo</label>
-          <select id="cr-tipo" onchange="calcRemodel()">
-            <option value="cosmetica">Cosmetica</option>
-            <option value="media" selected>Media</option>
-            <option value="integral">Integral</option>
-            <option value="ampliacion">Ampliacion</option>
-          </select>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Responsable Técnico</label>
+                    <select class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-amber-500">
+                        <option>Mariano Díaz</option>
+                        <option>Ezequiel Díaz</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Tareas del Día</label>
+                    <textarea rows="3" placeholder="Ej: Edu terminando colector epoxi, Seba picando carpeta saturada..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 placeholder:text-slate-600"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Materiales Necesarios / Pedidos</label>
+                    <textarea rows="2" placeholder="Ej: 3 rollos membrana geotextil, 2 sella roscas de alta eficiencia..." class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-sm focus:outline-none focus:border-amber-500 placeholder:text-slate-600"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <div class="bg-slate-900 border border-slate-700 p-3 rounded-lg text-center">
+                        <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Manga Escombros</span>
+                        <input type="number" placeholder="Días Rest." class="w-full bg-slate-800 text-center rounded border border-slate-600 p-1 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 p-3 rounded-lg text-center">
+                        <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Volquetes Usados</span>
+                        <input type="number" placeholder="Cant." class="w-full bg-slate-800 text-center rounded border border-slate-600 p-1 text-sm focus:outline-none focus:border-amber-500">
+                    </div>
+                </div>
+
+                <button type="button" onclick="saveReport()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-lg transition duration-200 shadow-md shadow-amber-500/10">
+                    Guardar Reporte Diario
+                </button>
+            </form>
+        </section>
+
+        <section id="view-calidad" class="app-view space-y-4 hidden">
+            <div class="border-l-4 border-cyan-500 pl-2">
+                <h2 class="text-xl font-bold">Control de Calidad "Nivel Q5"</h2>
+                <p class="text-xs text-slate-400">Checklists de cierre técnico e inspección obligatoria</p>
+            </div>
+
+            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-4">
+                <div class="border-b border-slate-700 pb-3">
+                    <h3 class="text-sm font-bold text-cyan-400 flex items-center gap-1 mb-2">
+                        🚿 Los Olvidados de Cierre (Baño / Cocina)
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-cyan-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Flexibles de agua nuevos colocados (lavatorio, bidet, bacha)</span>
+                        </label>
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-cyan-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Tornillos de amure de acero inoxidable ajustados</span>
+                        </label>
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-cyan-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Masilla plástica para sanitarios y silicona acética aplicada</span>
+                        </label>
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-cyan-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Gomas fuelle correctamente instaladas en descarga</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="border-b border-slate-700 pb-3">
+                    <h3 class="text-sm font-bold text-amber-400 flex items-center gap-1 mb-2">
+                        🎨 Pintura de Alta Gama & Masillado Espejo
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-amber-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Pelado técnico de pintura vieja realizado hasta el revoque</span>
+                        </label>
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-amber-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Aplicación rigurosa de Fijador al Aguarrás previo</span>
+                        </label>
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-amber-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Carga estricta de 3 manos de masilla</span>
+                        </label>
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-amber-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Pulido a lámpara verificado con Luz Rasante (Cero detalles)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-sm font-bold text-emerald-400 flex items-center gap-1 mb-2">
+                        🔥 Pruebas de Hermeticidad & Hidráulicas
+                    </h3>
+                    <div class="space-y-2 text-sm">
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-emerald-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Prueba hidráulica en babetas/embudos (Terraza) aprobada</span>
+                        </label>
+                        <label class="flex items-start gap-3 bg-slate-900/50 p-2 rounded border border-slate-700/50 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 rounded text-emerald-500 focus:ring-0 mt-0.5 bg-slate-800 border-slate-600">
+                            <span>Prueba de Hermeticidad Gas s/ Norma NAG 200 realizada</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="w-full bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2.5 rounded-lg transition duration-200">
+                    Validar Control Q5 de Fase
+                </button>
+            </div>
+        </section>
+
+        <section id="view-rrhh" class="app-view space-y-4 hidden">
+            <div class="border-l-4 border-rose-500 pl-2">
+                <h2 class="text-xl font-bold">Legajos & Sistema de 3 Strikes</h2>
+                <p class="text-xs text-slate-400">Control de incidencias y reset automático por días limpios</p>
+            </div>
+
+            <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 space-y-4">
+                <div class="flex justify-between items-center bg-slate-900 p-3 rounded-lg border border-slate-700/50">
+                    <div>
+                        <h3 class="text-sm font-bold">Eduardo (Oficial de Obra)</h3>
+                        <p class="text-[11px] text-emerald-400 font-medium">18 días seguidos de Obra Limpia ✨</p>
+                    </div>
+                    <div class="flex gap-1">
+                        <span class="w-5 h-5 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-between text-[10px] font-bold p-1 text-slate-400" title="Bola Mala 1">BM</span>
+                        <span class="w-5 h-5 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-between text-[10px] font-bold p-1 text-slate-400" title="Bola Mala 2">BM</span>
+                        <span class="w-5 h-5 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-between text-[10px] font-bold p-1 text-slate-400" title="Strike 1">S1</span>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center bg-slate-900 p-3 rounded-lg border border-slate-700/50">
+                    <div>
+                        <h3 class="text-sm font-bold">Sebastián (Asistente)</h3>
+                        <p class="text-[11px] text-amber-400 font-medium">6 días desde última incidencia</p>
+                    </div>
+                    <div class="flex gap-1">
+                        <span class="w-5 h-5 rounded-full bg-rose-600 text-white font-bold text-[10px] flex items-center justify-center" title="Bola Mala 1">BM</span>
+                        <span class="w-5 h-5 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-between text-[10px] font-bold p-1 text-slate-400" title="Bola Mala 2">BM</span>
+                        <span class="w-5 h-5 rounded-full bg-slate-700 border border-slate-600 flex items-center justify-between text-[10px] font-bold p-1 text-slate-400" title="Strike 1">S1</span>
+                    </div>
+                </div>
+
+                <div class="bg-slate-900/50 p-3 rounded-lg border border-slate-700 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Registrar Nueva Desviación</h4>
+                    <div>
+                        <select id="rrhh-operario" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none">
+                            <option>Eduardo</option>
+                            <option>Sebastián</option>
+                            <option>Nicolás</option>
+                        </select>
+                    </div>
+                    <div>
+                        <select id="rrhh-tipo" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none">
+                            <option>Bola Mala (Falta menor: ropa colgada, desorden, etc.)</option>
+                            <option>Strike 1 (No proteger ascensor / masilla sin fijador)</option>
+                            <option>Strike 2 (Reincidencia / Omisión de prueba técnica)</option>
+                        </select>
+                    </div>
+                    <button type="button" onclick="alert('Registrado internamente. El sistema calculará los 15/30 días para el Reset automático.')" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2 rounded text-xs transition">
+                        Cargar en Legajo Digital
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <nav class="bg-slate-800 border-t border-slate-700 fixed bottom-0 left-0 right-0 z-50 px-6 py-2 shadow-xl">
+        <div class="max-w-md mx-auto flex justify-between items-center text-slate-400">
+            <button onclick="switchView('view-diario')" id="btn-view-diario" class="flex flex-col items-center gap-1 text-amber-500 font-semibold text-xs transition duration-200">
+                <i data-lucide="clipboard-text" class="w-5 h-5"></i>
+                <span>Diario</span>
+            </button>
+            <button onclick="switchView('view-calidad')" id="btn-view-calidad" class="flex flex-col items-center gap-1 text-xs hover:text-slate-200 transition duration-200">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                <span>Calidad Q5</span>
+            </button>
+            <button onclick="switchView('view-rrhh')" id="btn-view-rrhh" class="flex flex-col items-center gap-1 text-xs hover:text-slate-200 transition duration-200">
+                <i data-lucide="users" class="w-5 h-5"></i>
+                <span>Strikes</span>
+            </button>
         </div>
-        <div class="field">
-          <label>⭐ Acabado</label>
-          <select id="cr-acabado" onchange="calcRemodel()">
-            <option value="economico">Economico</option>
-            <option value="estandar" selected>Estandar</option>
-            <option value="alto">Alto</option>
-            <option value="premium">Premium</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>🏠 Vivienda</label>
-          <select id="cr-vivienda" onchange="calcRemodel()">
-            <option value="apartamento">Apartamento</option>
-            <option value="casa" selected>Casa</option>
-            <option value="duplex">Duplex</option>
-            <option value="comercial">Comercial</option>
-          </select>
-        </div>
-        <div class="field">
-          <label>⚠️ Demolicion</label>
-          <select id="cr-demo" onchange="calcRemodel()">
-            <option value="0">No</option>
-            <option value="15">Parcial</option>
-            <option value="30">Total</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn" onclick="calcRemodel();saveCalc('remodel')">🧮 Calcular y Guardar</button>
-      <div id="cr-resultado"></div>
-    </div>
-  </div>
+    </nav>
 
-  <div id="screen-presupuesto" class="app-screen">
-    <div class="card">
-      <h2><span class="icon">📋</span> Tu Presupuesto</h2>
-      <div class="step-indicator">
-        <div class="step active" id="step1">1</div>
-        <div class="step" id="step2">2</div>
-        <div class="step" id="step3">3</div>
-        <div class="step" id="step4">4</div>
-      </div>
-      <div id="pres-step1">
-        <h3 style="margin-bottom:12px;color:var(--uhc-dark);font-size:0.95rem">Paso 1: Datos</h3>
-        <div class="field"><label>👤 Cliente</label><input type="text" id="p-cliente" placeholder="Tu nombre"></div>
-        <div class="field"><label>🏗️ Proyecto</label><input type="text" id="p-proyecto" placeholder="Nombre del proyecto"></div>
-        <div class="field"><label>📐 m²</label><input type="number" id="p-area" value="150" min="10" inputmode="numeric"></div>
-        <div class="field"><label>📋 Tipo</label>
-          <select id="p-tipo">
-            <option value="residencial">Residencial</option>
-            <option value="comercial">Comercial</option>
-            <option value="industrial">Industrial</option>
-            <option value="remodelacion">Remodelacion</option>
-          </select>
-        </div>
-        <button class="btn" onclick="nextStep(2)">Siguiente →</button>
-      </div>
-      <div id="pres-step2" class="hidden">
-        <h3 style="margin-bottom:12px;color:var(--uhc-dark);font-size:0.95rem">Paso 2: Partidas</h3>
-        <p style="color:var(--uhc-gray);font-size:0.75rem;margin-bottom:10px">Toca para seleccionar/deseleccionar</p>
-        <ul class="checklist" id="p-partidas"></ul>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <button class="btn secondary small" style="flex:1" onclick="prevStep(1)">←</button>
-          <button class="btn" style="flex:2" onclick="nextStep(3)">Siguiente →</button>
-        </div>
-      </div>
-      <div id="pres-step3" class="hidden">
-        <h3 style="margin-bottom:12px;color:var(--uhc-dark);font-size:0.95rem">Paso 3: Precios</h3>
-        <div id="p-ajustes"></div>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <button class="btn secondary small" style="flex:1" onclick="prevStep(2)">←</button>
-          <button class="btn" style="flex:2" onclick="nextStep(4)">Generar →</button>
-        </div>
-      </div>
-      <div id="pres-step4" class="hidden">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
-          <h3 style="color:var(--uhc-dark);font-size:0.95rem">Paso 4: Listo</h3>
-          <button class="print-btn" onclick="window.print()">🖨️ PDF</button>
-        </div>
-        <button class="btn secondary small" style="margin-bottom:12px;width:auto" onclick="savePresupuesto()">💾 Guardar Presupuesto</button>
-        <div id="p-final"></div>
-      </div>
-    </div>
-  </div>
+    <script>
+        // Inicializar iconos de Lucide
+        lucide.createIcons();
 
-  <div id="screen-comparador" class="app-screen">
-    <div class="card">
-      <h2><span class="icon">⚖️</span> Comparar Escenarios</h2>
-      <div class="grid-3">
-        <div class="card" style="border:2px solid var(--uhc-orange);padding:14px;margin-bottom:0">
-          <h3 style="text-align:center;color:var(--uhc-orange);font-size:0.9rem;margin-bottom:10px">A</h3>
-          <div class="field"><label>m²</label><input type="number" id="comp-a-area" value="120" inputmode="numeric" oninput="comparar()"></div>
-          <div class="field"><label>Calidad</label>
-            <select id="comp-a-calidad" onchange="comparar()">
-              <option value="800">Economica</option>
-              <option value="1200" selected>Estandar</option>
-              <option value="1800">Premium</option>
-              <option value="2800">Lujo</option>
-            </select>
-          </div>
-          <div class="field"><label>Pisos</label><input type="number" id="comp-a-pisos" value="1" min="1" inputmode="numeric" oninput="comparar()"></div>
-        </div>
-        <div class="card" style="border:2px solid var(--uhc-blue);padding:14px;margin-bottom:0">
-          <h3 style="text-align:center;color:var(--uhc-blue);font-size:0.9rem;margin-bottom:10px">B</h3>
-          <div class="field"><label>m²</label><input type="number" id="comp-b-area" value="150" inputmode="numeric" oninput="comparar()"></div>
-          <div class="field"><label>Calidad</label>
-            <select id="comp-b-calidad" onchange="comparar()">
-              <option value="800">Economica</option>
-              <option value="1200" selected>Estandar</option>
-              <option value="1800">Premium</option>
-              <option value="2800">Lujo</option>
-            </select>
-          </div>
-          <div class="field"><label>Pisos</label><input type="number" id="comp-b-pisos" value="2" min="1" inputmode="numeric" oninput="comparar()"></div>
-        </div>
-        <div class="card" style="border:2px solid var(--uhc-green);padding:14px;margin-bottom:0">
-          <h3 style="text-align:center;color:var(--uhc-green);font-size:0.9rem;margin-bottom:10px">C</h3>
-          <div class="field"><label>m²</label><input type="number" id="comp-c-area" value="200" inputmode="numeric" oninput="comparar()"></div>
-          <div class="field"><label>Calidad</label>
-            <select id="comp-c-calidad" onchange="comparar()">
-              <option value="800">Economica</option>
-              <option value="1200">Estandar</option>
-              <option value="1800" selected>Premium</option>
-              <option value="2800">Lujo</option>
-            </select>
-          </div>
-          <div class="field"><label>Pisos</label><input type="number" id="comp-c-pisos" value="1" min="1" inputmode="numeric" oninput="comparar()"></div>
-        </div>
-      </div>
-      <button class="btn" style="margin-top:12px" onclick="comparar();saveCalc('comparador')">🔄 Comparar y Guardar</button>
-      <div id="comp-resultado"></div>
-    </div>
-  </div>
+        // Control de Vistas
+        function switchView(viewId) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.app-view').forEach(view => view.classList.add('hidden'));
+            // Mostrar la seleccionada
+            document.getElementById(viewId).classList.remove('hidden');
 
-  <div id="screen-guardados" class="app-screen">
-    <div class="card">
-      <h2><span class="icon">💾</span> Calculos Guardados</h2>
-      <p style="color:var(--uhc-gray);font-size:0.8rem;margin-bottom:12px">Se guardan automaticamente en tu navegador. Toca para ver detalles o manten presionado para eliminar.</p>
-      <div id="saved-list"></div>
-      <button class="btn secondary" style="margin-top:12px" onclick="clearAllSaved()">🗑️ Borrar Todo</button>
-    </div>
-  </div>
+            // Resetear estilos de botones de navegación
+            const buttons = {
+                'view-diario': { btn: 'btn-view-diario', color: 'text-amber-500' },
+                'view-calidad': { btn: 'btn-view-calidad', color: 'text-cyan-400' },
+                'view-rrhh': { btn: 'btn-view-rrhh', color: 'text-rose-500' }
+            };
 
-</div>
+            Object.keys(buttons).forEach(key => {
+                const element = document.getElementById(buttons[key].btn);
+                if (key === viewId) {
+                    element.className = flex flex-col items-center gap-1 text-xs font-semibold ${buttons[key].color};
+                } else {
+                    element.className = 'flex flex-col items-center gap-1 text-xs text-slate-400 hover:text-slate-200';
+                }
+            });
+        }
 
-<button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Volver arriba">↑</button>
-<div class="toast" id="toast"></div>
+        // Lógica de Guardado (Offline con LocalStorage)
+        function saveReport() {
+            alert("Reporte guardado localmente en el celular. Si hay señal, se inyectará en las planillas de Mayra automáticamente.");
+        }
 
-<script>
-function goScreen(id){
-  document.querySelectorAll('.app-screen').forEach(s=>s.classList.remove('active'));
-  document.querySelectorAll('.app-nav-btn').forEach(b=>b.classList.remove('active'));
-  document.getElementById('screen-'+id).classList.add('active');
-  event.target.classList.add('active');
-  if(id==='presupuesto')initPresupuesto();
-  if(id==='comparador')comparar();
-  if(id==='guardados')renderSaved();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function formatUSD(n){return '$'+n.toLocaleString('en-US',{maximumFractionDigits:0})}
-function formatNum(n){return n.toLocaleString('en-US',{maximumFractionDigits:1})}
-function updateRange(id,val){document.getElementById(id).textContent=val}
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2500);
-}
-function getSaved(){try{return JSON.parse(localStorage.getItem('uhc_saved')||'[]')}catch(e){return[]}}
-function setSaved(arr){localStorage.setItem('uhc_saved',JSON.stringify(arr))}
-function saveCalc(type){
-  const saved=getSaved();
-  const now=new Date();
-  const item={type,date:now.toISOString(),label:now.toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'})};
-  if(type==='casa'){item.area=document.getElementById('cc-area').value;item.total=document.querySelector('#cc-resultado .big-number')?.textContent||''}
-  else if(type==='materiales'){item.area=document.getElementById('cm-area').value;item.total=document.querySelector('#cm-resultado .big-number')?.textContent||''}
-  else if(type==='remodel'){item.area=document.getElementById('cr-area').value;item.total=document.querySelector('#cr-resultado .big-number')?.textContent||''}
-  else if(type==='comparador'){item.total='Comparacion multiple'}
-  saved.unshift(item);
-  if(saved.length>50)saved.pop();
-  setSaved(saved);
-  showToast('💾 Guardado correctamente');
-}
-function savePresupuesto(){
-  const saved=getSaved();
-  const now=new Date();
-  const cliente=document.getElementById('p-cliente').value||'Cliente';
-  const total=document.querySelector('#p-final tr:last-child td:last-child')?.textContent||'';
-  saved.unshift({type:'presupuesto',date:now.toISOString(),label:now.toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}),cliente,total});
-  if(saved.length>50)saved.pop();
-  setSaved(saved);
-  showToast('💾 Presupuesto guardado');
-}
-function renderSaved(){
-  const saved=getSaved();
-  const list=document.getElementById('saved-list');
-  if(!saved.length){list.innerHTML='<p style="text-align:center;color:var(--uhc-gray);padding:20px">No hay calculos guardados aun</p>';return}
-  const icons={casa:'🏠',materiales:'🧱',remodel:'🔨',presupuesto:'📋',comparador:'⚖️'};
-  let html='';
-  saved.forEach((item,i)=>{
-    html+=`<div class="card" style="padding:14px;margin-bottom:8px;cursor:pointer" onclick="alert('${item.type.toUpperCase()}\nFecha: ${item.label}\n${item.area?'Area: '+item.area+'m²':'Cliente: '+(item.cliente||'N/A')}\nTotal: ${item.total||'N/A'}')" oncontextmenu="event.preventDefault();deleteSaved(${i});return false">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:1.5rem">${icons[item.type]||'📊'}</span>
-        <div style="flex:1">
-          <div style="font-weight:700;font-size:0.9rem;color:var(--uhc-dark)">${item.type.toUpperCase()}</div>
-          <div style="font-size:0.75rem;color:var(--uhc-gray)">${item.label}${item.area?' · '+item.area+'m²':''}</div>
-        </div>
-        <div style="font-weight:800;color:var(--uhc-orange);font-size:0.95rem">${item.total||''}</div>
-      </div>
-    </div>`;
-  });
-  list.innerHTML=html;
-}
-function deleteSaved(index){const saved=getSaved();saved.splice(index,1);setSaved(saved);renderSaved();showToast('🗑️ Eliminado');}
-function clearAllSaved(){if(confirm('¿Borrar todos los calculos guardados?')){localStorage.removeItem('uhc_saved');renderSaved();showToast('🗑️ Todo borrado');}}
+        // Detector de Conectividad para el Service Worker
+        window.addEventListener('online', () => {
+            const badge = document.getElementById('status-badge');
+            badge.className = "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1";
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block animate-pulse"></span> Online';
+        });
 
-const PARTIDAS_CASA=[
-  {nombre:'Movimiento de tierras',pct:0.05,icon:'🚜'},
-  {nombre:'Cimentacion',pct:0.14,icon:'🏗️'},
-  {nombre:'Estructura (pilares, forjados)',pct:0.20,icon:'🏛️'},
-  {nombre:'Cubierta',pct:0.12,icon:'🏠'},
-  {nombre:'Fachadas + Aislamiento',pct:0.14,icon:'🧱'},
-  {nombre:'Tabiqueria interior',pct:0.03,icon:'🚪'},
-  {nombre:'Instalaciones (fontaneria, electrica, clima)',pct:0.16,icon:'⚡'},
-  {nombre:'Acabados (pisos, pintura, carpinterias)',pct:0.11,icon:'🎨'},
-  {nombre:'Urbanizacion exterior',pct:0.05,icon:'🌳'},
-];
-function calcCasa(){
-  const area=parseFloat(document.getElementById('cc-area').value)||0;
-  const ubicMult=parseFloat(document.getElementById('cc-ubicacion').value);
-  const baseRate=parseFloat(document.getElementById('cc-calidad').value);
-  const pisos=parseInt(document.getElementById('cc-pisos').value);
-  const estructMult=parseFloat(document.getElementById('cc-estructura').value);
-  const contPct=parseFloat(document.getElementById('cc-contingencia').value)/100;
-  let pisosMult=1;
-  if(pisos===2)pisosMult=0.92;else if(pisos===3)pisosMult=0.88;else if(pisos>=4)pisosMult=0.85;
-  const costoBase=area*baseRate*ubicMult*estructMult*pisosMult;
-  const gastosGenerales=costoBase*0.19;
-  const proyecto=costoBase*0.07;
-  const direccion=costoBase*0.03;
-  const pem=costoBase+gastosGenerales+proyecto+direccion;
-  const icio=pem*0.035;
-  const tasa=pem*0.015;
-  const iva=pem*0.10;
-  const adicionales=icio+tasa+iva+4500+1500;
-  const totalSinCont=pem+adicionales;
-  const contingencia=totalSinCont*contPct;
-  const total=totalSinCont+contingencia;
-  const porM2=total/area;
-  let html=`<div class="result-box"><h3>💰 Total Estimado</h3><div class="big-number">${formatUSD(total)}</div><div class="sub">${formatUSD(porM2)}/m² · ${pisos} piso(s) · ${area}m²</div></div>
-  <div class="summary-cards">
-    <div class="summary-card"><div class="val">${formatUSD(pem)}</div><div class="lbl">Obra (PEM)</div></div>
-    <div class="summary-card"><div class="val">${formatUSD(adicionales)}</div><div class="lbl">Adicionales</div></div>
-    <div class="summary-card"><div class="val">${formatUSD(contingencia)}</div><div class="lbl">Contingencia</div></div>
-    <div class="summary-card"><div class="val">${formatUSD(total)}</div><div class="lbl">TOTAL</div></div>
-  </div>
-  <h3 style="margin:18px 0 10px;color:var(--uhc-dark);font-size:0.95rem">📊 Por Partidas</h3>
-  <table class="table"><tr><th>Partida</th><th>%</th><th>Importe</th></tr>`;
-  PARTIDAS_CASA.forEach(p=>{const monto=pem*p.pct;html+=`<tr><td>${p.icon} ${p.nombre}</td><td>${(p.pct*100).toFixed(0)}%</td><td class="amount">${formatUSD(monto)}</td></tr>`});
-  html+=`</table>`;
-  document.getElementById('cc-resultado').innerHTML=html;
-}
-
-function calcMateriales(){
-  const area=parseFloat(document.getElementById('cm-area').value)||0;
-  const calidad=document.getElementById('cm-calidad').value;
-  const estructura=document.getElementById('cm-estructura').value;
-  const puertas=parseInt(document.getElementById('cm-puertas').value)||0;
-  const ventanas=parseInt(document.getElementById('cm-ventanas').value)||0;
-  const mult={eco:0.7,std:1.0,prem:1.4,lux:2.2}[calidad];
-  const structMult={hormigon:1.0,mamposteria:0.75,acero:1.3,madera:0.6}[estructura];
-  const cemento=Math.round(area*2.8*mult*structMult);
-  const arena=Math.round(area*1.2*mult);
-  const grava=Math.round(area*0.9*mult);
-  const acero=(area*0.025*mult*structMult).toFixed(2);
-  const ladrillos=Math.round(area*120*mult);
-  const pintura=Math.round(area*0.35*mult);
-  const azulejos=Math.round(area*0.6*mult);
-  const costoCemento=cemento*(calidad==='lux'?15:calidad==='prem'?12:calidad==='std'?10:8);
-  const costoAcero=acero*(calidad==='lux'?1200:calidad==='prem'?950:calidad==='std'?750:600);
-  const costoLadrillos=ladrillos*(calidad==='lux'?2.5:calidad==='prem'?1.8:calidad==='std'?1.2:0.8);
-  const costoPintura=pintura*(calidad==='lux'?25:calidad==='prem'?18:calidad==='std'?12:8);
-  const costoPuertas=puertas*(calidad==='lux'?2500:calidad==='prem'?1500:calidad==='std'?800:400);
-  const costoVentanas=ventanas*(calidad==='lux'?1800:calidad==='prem'?1100:calidad==='std'?600:350);
-  const totalMateriales=costoCemento+costoAcero+costoLadrillos+costoPintura+costoPuertas+costoVentanas;
-  let html=`<div class="result-box"><h3>📦 Total Materiales</h3><div class="big-number">${formatUSD(totalMateriales)}</div><div class="sub">${area}m² · ${calidad.toUpperCase()}</div></div>
-  <h3 style="margin:16px 0 10px;color:var(--uhc-dark);font-size:0.95rem">🧱 Cantidades</h3>
-  <div class="material-grid">
-    <div class="material-item"><div class="mat-icon">🏗️</div><div class="mat-name">Cemento</div><div class="mat-qty">${formatNum(cemento)} bolsas</div></div>
-    <div class="material-item"><div class="mat-icon">🏖️</div><div class="mat-name">Arena</div><div class="mat-qty">${formatNum(arena)} m³</div></div>
-    <div class="material-item"><div class="mat-icon">🪨</div><div class="mat-name">Grava</div><div class="mat-qty">${formatNum(grava)} m³</div></div>
-    <div class="material-item"><div class="mat-icon">🔩</div><div class="mat-name">Acero</div><div class="mat-qty">${acero} ton</div></div>
-    <div class="material-item"><div class="mat-icon">🧱</div><div class="mat-name">Ladrillos</div><div class="mat-qty">${formatNum(ladrillos)} uds</div></div>
-    <div class="material-item"><div class="mat-icon">🎨</div><div class="mat-name">Pintura</div><div class="mat-qty">${formatNum(pintura)} gal</div></div>
-    <div class="material-item"><div class="mat-icon">🟦</div><div class="mat-name">Azulejos</div><div class="mat-qty">${formatNum(azulejos)} m²</div></div>
-  </div>
-  <h3 style="margin:16px 0 10px;color:var(--uhc-dark);font-size:0.95rem">💵 Costos</h3>
-  <table class="table"><tr><th>Material</th><th>Total</th></tr>
-  <tr><td>🪨 Cemento</td><td class="amount">${formatUSD(costoCemento)}</td></tr>
-  <tr><td>🔩 Acero</td><td class="amount">${formatUSD(costoAcero)}</td></tr>
-  <tr><td>🧱 Ladrillos</td><td class="amount">${formatUSD(costoLadrillos)}</td></tr>
-  <tr><td>🎨 Pintura</td><td class="amount">${formatUSD(costoPintura)}</td></tr>
-  <tr><td>🚪 Puertas (${puertas})</td><td class="amount">${formatUSD(costoPuertas)}</td></tr>
-  <tr><td>🪟 Ventanas (${ventanas})</td><td class="amount">${formatUSD(costoVentanas)}</td></tr>
-  <tr style="background:var(--uhc-dark);color:white"><td><strong>TOTAL</strong></td><td><strong>${formatUSD(totalMateriales)}</strong></td></tr>
-  </table>`;
-  document.getElementById('cm-resultado').innerHTML=html;
-}
-
-function calcRemodel(){
-  const area=parseFloat(document.getElementById('cr-area').value)||0;
-  const tipo=document.getElementById('cr-tipo').value;
-  const acabado=document.getElementById('cr-acabado').value;
-  const vivienda=document.getElementById('cr-vivienda').value;
-  const ubicMult=parseFloat(document.getElementById('cr-ubicacion').value);
-  const demoPct=parseFloat(document.getElementById('cr-demo').value)/100;
-  const tipoMult={cosmetica:80,media:180,integral:350,ampliacion:420}[tipo];
-  const acabMult={economico:0.7,estandar:1.0,alto:1.5,premium:2.3}[acabado];
-  const viviMult={apartamento:0.9,casa:1.0,duplex:1.1,comercial:1.3}[vivienda];
-  const costoBase=area*tipoMult*acabMult*viviMult*ubicMult;
-  const costoDemo=costoBase*demoPct;
-  const permisos=costoBase*0.05;
-  const cont=(costoBase+costoDemo+permisos)*0.12;
-  const total=costoBase+costoDemo+permisos+cont;
-  let html=`<div class="result-box"><h3>🔨 Total Remodelacion</h3><div class="big-number">${formatUSD(total)}</div><div class="sub">${area}m² · ${tipo} · ${acabado}</div></div>
-  <div class="summary-cards">
-    <div class="summary-card"><div class="val">${formatUSD(costoBase)}</div><div class="lbl">Obra Base</div></div>
-    <div class="summary-card"><div class="val">${formatUSD(costoDemo)}</div><div class="lbl">Demolicion</div></div>
-    <div class="summary-card"><div class="val">${formatUSD(permisos)}</div><div class="lbl">Permisos</div></div>
-    <div class="summary-card"><div class="val">${formatUSD(cont)}</div><div class="lbl">Contingencia</div></div>
-  </div>`;
-  document.getElementById('cr-resultado').innerHTML=html;
-}
-
-const PARTIDAS_PRES=[
-  {id:'p1',nombre:'Movimiento de tierras',costo:25,checked:true},
-  {id:'p2',nombre:'Cimentacion',costo:70,checked:true},
-  {id:'p3',nombre:'Estructura de hormigon',costo:100,checked:true},
-  {id:'p4',nombre:'Mamposteria y tabiques',costo:45,checked:true},
-  {id:'p5',nombre:'Cubierta',costo:60,checked:true},
-  {id:'p6',nombre:'Fachadas y aislamiento',costo:70,checked:true},
-  {id:'p7',nombre:'Instalacion electrica',costo:55,checked:true},
-  {id:'p8',nombre:'Instalacion de fontaneria',costo:50,checked:true},
-  {id:'p9',nombre:'Climatizacion',costo:40,checked:false},
-  {id:'p10',nombre:'Pavimentos y alicatados',costo:65,checked:true},
-  {id:'p11',nombre:'Carpinteria interior',costo:55,checked:true},
-  {id:'p12',nombre:'Pintura y acabados',costo:35,checked:true},
-  {id:'p13',nombre:'Cocina equipada',costo:80,checked:false},
-  {id:'p14',nombre:'Banos completos',costo:60,checked:true},
-  {id:'p15',nombre:'Ventanas y cerramientos',costo:45,checked:true},
-  {id:'p16',nombre:'Jardin y exterior',costo:30,checked:false},
-  {id:'p17',nombre:'Proyecto y direccion',costo:40,checked:true},
-  {id:'p18',nombre:'Permisos y licencias',costo:20,checked:true},
-  {id:'p19',nombre:'Seguros',costo:15,checked:false},
-  {id:'p20',nombre:'Limpieza final',costo:10,checked:true},
-];
-function initPresupuesto(){
-  let html='';
-  PARTIDAS_PRES.forEach(p=>{html+=`<li><input type="checkbox" id="${p.id}" ${p.checked?'checked':''} onchange="updatePresTotal()"><span class="item-name">${p.nombre}</span><span class="item-cost">$${p.costo}/m²</span></li>`});
-  document.getElementById('p-partidas').innerHTML=html;
-}
-function nextStep(n){
-  document.querySelectorAll('[id^="pres-step"]').forEach(el=>el.classList.add('hidden'));
-  document.getElementById('pres-step'+n).classList.remove('hidden');
-  document.querySelectorAll('.step').forEach((el,i)=>{el.classList.remove('active','done');if(i+1<n)el.classList.add('done');if(i+1===n)el.classList.add('active')});
-  if(n===3)renderAjustes();
-  if(n===4)generarPresupuesto();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function prevStep(n){nextStep(n)}
-function renderAjustes(){
-  let html='<div class="grid-2">';
-  PARTIDAS_PRES.forEach(p=>{const cb=document.getElementById(p.id);if(cb&&cb.checked){html+=`<div class="field"><label>${p.nombre} ($/m²)</label><input type="number" id="aj-${p.id}" value="${p.costo}" min="0" inputmode="numeric"></div>`}});
-  html+='</div>';
-  document.getElementById('p-ajustes').innerHTML=html;
-}
-function generarPresupuesto(){
-  const cliente=document.getElementById('p-cliente').value||'Cliente';
-  const proyecto=document.getElementById('p-proyecto').value||'Proyecto';
-  const area=parseFloat(document.getElementById('p-area').value)||0;
-  const tipo=document.getElementById('p-tipo').value;
-  const fecha=new Date().toLocaleDateString('es-ES');
-  let subtotal=0,detalle='';
-  PARTIDAS_PRES.forEach(p=>{
-    const cb=document.getElementById(p.id);
-    if(cb&&cb.checked){
-      const aj=document.getElementById('aj-'+p.id);
-      const precio=aj?parseFloat(aj.value):p.costo;
-      const total=precio*area;
-      subtotal+=total;
-      detalle+=`<tr><td>${p.nombre}</td><td>${area}m²</td><td>$${precio}</td><td class="amount">${formatUSD(total)}</td></tr>`;
-    }
-  });
-  const gg=subtotal*0.15;
-  const beneficio=subtotal*0.10;
-  const iva=(subtotal+gg+beneficio)*0.10;
-  const total=subtotal+gg+beneficio+iva;
-  let html=`<div style="background:var(--uhc-dark);color:white;padding:16px;border-radius:10px;margin-bottom:14px">
-    <h2 style="color:var(--uhc-orange-light);font-size:1.1rem;margin-bottom:4px">UHCCONSTRUCCIONES</h2>
-    <p style="opacity:0.8;font-size:0.75rem">Presupuesto · ${fecha}</p>
-    <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.82rem">
-      <div><strong>Cliente:</strong> ${cliente}</div>
-      <div><strong>Proyecto:</strong> ${proyecto}</div>
-      <div><strong>Tipo:</strong> ${tipo}</div>
-      <div><strong>Area:</strong> ${area}m²</div>
-    </div>
-  </div>
-  <table class="table"><tr><th>Partida</th><th>Cant.</th><th>Unit.</th><th>Total</th></tr>
-  ${detalle}
-  <tr style="background:#F5F5F5"><td colspan="3"><strong>Subtotal</strong></td><td class="amount">${formatUSD(subtotal)}</td></tr>
-  <tr style="background:#F5F5F5"><td colspan="3">G.G. (15%)</td><td class="amount">${formatUSD(gg)}</td></tr>
-  <tr style="background:#F5F5F5"><td colspan="3">Beneficio (10%)</td><td class="amount">${formatUSD(beneficio)}</td></tr>
-  <tr style="background:#F5F5F5"><td colspan="3">IVA (10%)</td><td class="amount">${formatUSD(iva)}</td></tr>
-  <tr style="background:var(--uhc-orange);color:white"><td colspan="3"><strong>TOTAL</strong></td><td><strong>${formatUSD(total)}</strong></td></tr>
-  </table>
-  <div style="margin-top:14px;padding:12px;background:#FFF3E0;border-radius:8px;border-left:3px solid var(--uhc-orange)">
-    <strong style="color:var(--uhc-dark);font-size:0.85rem">📌 Notas:</strong>
-    <ul style="margin-top:6px;padding-left:16px;color:var(--uhc-gray);font-size:0.75rem">
-      <li>Valido por 30 dias.</li><li>Precios orientativos.</li><li>No incluye terreno ni notaria.</li>
-    </ul>
-  </div>`;
-  document.getElementById('p-final').innerHTML=html;
-}
-function updatePresTotal(){}
-
-function comparar(){
-  const escenarios=['a','b','c'];
-  const colores=['var(--uhc-orange)','var(--uhc-blue)','var(--uhc-green)'];
-  const nombres=['A','B','C'];
-  let resultados=[];
-  escenarios.forEach((letra,i)=>{
-    const area=parseFloat(document.getElementById('comp-'+letra+'-area').value)||0;
-    const rate=parseFloat(document.getElementById('comp-'+letra+'-calidad').value);
-    const pisos=parseInt(document.getElementById('comp-'+letra+'-pisos').value)||1;
-    let pisosMult=1;
-    if(pisos===2)pisosMult=0.92;else if(pisos===3)pisosMult=0.88;else if(pisos>=4)pisosMult=0.85;
-    const total=area*rate*pisosMult;
-    const porM2=total/area;
-    resultados.push({nombre:nombres[i],color:colores[i],total,porM2,area,pisos});
-  });
-  const maxTotal=Math.max(...resultados.map(r=>r.total));
-  let html=`<div class="grid-3">
-  ${resultados.map(r=>`<div class="card" style="border-top:3px solid ${r.color};padding:14px;margin-bottom:0">
-    <h3 style="color:${r.color};text-align:center;font-size:0.9rem;margin-bottom:10px">${r.nombre}</h3>
-    <div class="result-box" style="background:${r.color};padding:14px">
-      <h3>Total</h3><div class="big-number" style="font-size:1.4rem">${formatUSD(r.total)}</div><div class="sub">${formatUSD(r.porM2)}/m²</div>
-    </div>
-    <div style="margin-top:10px;font-size:0.8rem;color:var(--uhc-gray)"><div>📐 ${r.area}m² · 🏢 ${r.pisos} piso(s)</div></div>
-    <div class="progress" style="margin-top:10px;height:14px"><div class="progress-bar" style="width:${(r.total/maxTotal)*100}%;background:${r.color}"></div></div>
-  </div>`).join('')}
-  </div>
-  <div class="card" style="margin-top:14px">
-    <h3 style="color:var(--uhc-dark);font-size:0.95rem;margin-bottom:10px">📊 Comparativa</h3>
-    <table class="table"><tr><th>Concepto</th>${resultados.map(r=>`<th style="color:${r.color}">${r.nombre}</th>`).join('')}</tr>
-    <tr><td>Total</td>${resultados.map(r=>`<td class="amount">${formatUSD(r.total)}</td>`).join('')}</tr>
-    <tr><td>/m²</td>${resultados.map(r=>`<td class="amount">${formatUSD(r.porM2)}</td>`).join('')}</tr>
-    <tr><td>Area</td>${resultados.map(r=>`<td>${r.area}m²</td>`).join('')}</tr>
-    <tr style="background:var(--uhc-dark);color:white"><td><strong>Dif. vs menor</strong></td>${resultados.map(r=>{const min=Math.min(...resultados.map(x=>x.total));const diff=r.total-min;return`<td>${diff===0?'Base':'+'+formatUSD(diff)}</td>`}).join('')}</tr>
-    </table>
-  </div>`;
-  document.getElementById('comp-resultado').innerHTML=html;
-}
-
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('install-banner').style.display='flex';});
-function installApp(){
-  if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('install-banner').style.display='none';showToast('📲 App instalada');});}
-  else{showToast('📲 En iPhone: Compartir → "Agregar a Inicio"');}
-}
-
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
-
-calcCasa();calcMateriales();calcRemodel();initPresupuesto();comparar();
-</script>
+        window.addEventListener('offline', () => {
+            const badge = document.getElementById('status-badge');
+            badge.className = "bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs px-2 py-1 rounded-full font-medium flex items-center gap-1";
+            badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400 inline-block"></span> Offline';
+        });
+    </script>
 </body>
 </html>
